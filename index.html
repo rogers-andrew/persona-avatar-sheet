@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Synthetic Persona Avatar Contact Sheet (7 × 10)</title>
+  <title>R. Delegate — Independent Prompt-Only Avatar Sheet (1 × 10)</title>
   <style>
     :root {
       --paper: #f7f5f0;
@@ -52,7 +52,7 @@
       margin: 6px 0 0;
       color: var(--muted);
       font-size: 14px;
-      max-width: 820px;
+      max-width: 860px;
     }
     .controls {
       display: flex;
@@ -87,16 +87,16 @@
     main {
       max-width: 1760px;
       margin: 0 auto;
-      padding: 18px 24px 48px;
+      padding: 20px 24px 48px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
     .persona-row {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px 16px;
+      padding: 16px 18px 18px;
     }
     .row-head {
       display: flex;
@@ -104,7 +104,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .row-title-group {
       display: flex;
@@ -115,50 +115,17 @@
     .row-head h2 {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 600;
     }
     .pill {
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--pill-bg);
       color: var(--ink);
-    }
-    .spec-drawer {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .spec-drawer summary {
-      cursor: pointer;
-      user-select: none;
-      font-weight: 600;
-      color: var(--ink);
-      list-style: none;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      background: var(--paper);
-    }
-    .spec-drawer[open] {
-      width: 100%;
-      margin-top: 8px;
-    }
-    .spec-drawer pre {
-      margin: 8px 0 0;
-      padding: 12px 14px;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--ink);
-      max-height: 360px;
-      overflow: auto;
     }
     .strip {
       display: grid;
@@ -168,8 +135,8 @@
       padding-bottom: 2px;
     }
     body.large-grid .strip {
-      grid-template-columns: repeat(5, minmax(180px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(190px, 1fr));
+      gap: 14px;
     }
     .tile {
       appearance: none;
@@ -201,8 +168,8 @@
     }
     .badge {
       position: absolute;
-      top: 5px;
-      left: 5px;
+      top: 6px;
+      left: 6px;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.03em;
@@ -211,17 +178,14 @@
       background: rgba(24, 24, 24, 0.82);
       color: #f8f8f6;
     }
-    .badge.anchor {
-      background: #111;
-    }
     .size-tag {
       position: absolute;
-      bottom: 5px;
-      right: 5px;
+      bottom: 6px;
+      right: 6px;
       font-size: 10px;
       padding: 1px 5px;
       border-radius: 3px;
-      background: rgba(247, 245, 240, 0.88);
+      background: rgba(247, 245, 240, 0.9);
       color: #333;
       border: 1px solid rgba(0, 0, 0, 0.1);
       opacity: 0;
@@ -230,11 +194,41 @@
     .tile:hover .size-tag, .tile:focus-visible .size-tag {
       opacity: 1;
     }
+    .prompts-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+    }
+    .spec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .spec-card h3 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+    }
+    .spec-card pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+      max-height: 420px;
+      overflow: auto;
+    }
     dialog#lightbox {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 0;
-      max-width: min(760px, 94vw);
+      max-width: min(620px, 94vw);
       width: 100%;
       background: var(--card);
       color: var(--ink);
@@ -244,66 +238,34 @@
       background: rgba(18, 18, 16, 0.72);
       backdrop-filter: blur(2px);
     }
-    .lb-body {
-      display: grid;
-      grid-template-columns: minmax(260px, 460px) 1fr;
-    }
-    @media (max-width: 720px) {
-      .lb-body { grid-template-columns: 1fr; }
-    }
-    .lb-img-wrap {
-      background: var(--paper);
+    .lb-wrap {
+      padding: 16px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      border-right: 1px solid var(--border);
+      flex-direction: column;
+      gap: 12px;
     }
-    .lb-img-wrap img {
+    .lb-wrap img {
       width: 100%;
       max-width: 512px;
-      height: auto;
+      margin: 0 auto;
+      display: block;
       border-radius: 6px;
       border: 1px solid var(--border);
     }
-    .lb-meta {
-      padding: 18px 20px;
+    .lb-bar {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
     }
-    .lb-meta h3 {
-      margin: 0 0 4px;
+    .lb-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 22px;
+      font-size: 18px;
+      font-weight: 600;
     }
     .lb-sub {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 12px;
-    }
-    .lb-cue-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .lb-cue {
-      font-size: 13px;
-      line-height: 1.5;
-      margin: 0;
-      color: var(--ink);
-    }
-    .lb-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
     }
     .lb-btn {
       appearance: none;
@@ -333,763 +295,175 @@
 <body>
   <header>
     <div>
-      <div class="eyebrow">Avatar Consistency Review</div>
-      <h1>Synthetic Persona Contact Sheet</h1>
+      <div class="eyebrow">Prompt-Only Avatar Calibration &middot; Zero Reference Images</div>
+      <h1>R. Delegate Contact Sheet (10 Independent Runs)</h1>
       <p class="subtitle">
-        7 personas &times; 10 anchor-locked regenerations (1 row per persona). Each persona uses its own character description and 10 tailored pose, wardrobe, and setting presets while holding facial geometry consistent with tile <strong>#01 ANCHOR</strong>. Click any portrait to inspect at full <code>512&times;512</code> resolution.
+        10 completely independent, stateless prompt-only generations using the exact same Markdown character prompt (zero reference images, zero shared session). Full-bleed edge-to-edge graphite framing, eyes at one-third from top, visible shoulders, chest-up crop, no smiles, no facial hair, crisp white spread collar, and Double Windsor knot.
       </p>
     </div>
     <div class="controls">
-      <span class="stat-chip">70 AVIFs &middot; 512&times;512 &middot; avg 40.7 KB (2.78 MB total)</span>
+      <span class="stat-chip">10 AVIFs &middot; 512&times;512 &middot; avg 51.5 KB (515.2 KB total)</span>
       <button class="layout-btn" id="btn-10" type="button" aria-pressed="true">10 per row</button>
       <button class="layout-btn" id="btn-5" type="button" aria-pressed="false">5 per row (Large)</button>
     </div>
   </header>
 
   <main>
-    
     <section class="persona-row" id="delegate">
       <div class="row-head">
         <div class="row-title-group">
           <h2>R. Delegate</h2>
-          <span class="pill pill-desk">Editorial Desk</span>
+          <span class="pill">Editorial Desk</span>
+          <span class="pill">Prompt-Only (10 Independent Calls)</span>
         </div>
-        <details class="spec-drawer">
-          <summary>Character Description</summary>
-          <pre>## Immutable Visual Identity (Fixed Character Sheet — Never Drift)
-
-- **Head and brow:** Noble, upright oval cranium with a smoothly sculpted, high-domed matte-metal brow crest and a crisp horizontal brow ridge (zero organic hair).
-- **Cheeks and jaw:** Solid, closed, continuous matte-porcelain cheeks and stately broad jaw forming one unbroken smooth porcelain face mask from nose to ear; ZERO dark hollow cheek slots, ZERO recessed jaw cutouts, and ZERO circular cheek bolts. Keep dark mechanical joints strictly on the neck below the chin.
-- **Optics and mouth:** Deep-set recessed circular aperture optical lenses beneath the clean brow ridge, a straight faceted porcelain nose bridge, and a narrow calm horizontal mouth seam.
-- **Neck:** Dark articulated vertical mechanical neck tendons rising neatly from the crisp shirt collar.
-
-## Signature Attire &amp; Props (Always Present)
-
-- Tailored dark wool formal suit jacket with clean notched lapels, crisp white collared dress shirt, and a formal dark necktie (with subtle pocket square optional).
-
-## Safe Regeneration Variations (Keep Exact Face &amp; Stature, Vary Presentation)
-
-- **Pose &amp; framing:** Three-quarter left, three-quarter right, or poised near-front diplomatic stance with calm institutional gaze.
-- **Wardrobe variations:** Single-breasted worsted wool suit, three-piece suit with buttoned dark waistcoat, subtle diagonal twill or fine pinstripe jacket weave, solid vs. woven geometric necktie, or folded white pocket square.
-- **Background variations (airy 2H pencil):** Tall arched parliamentary reading-room windows, tiered neoclassical library gallery, or formal civic council hall fading softly into untouched paper with zero text.</pre>
-        </details>
       </div>
       <div class="strip">
         
-          <button class="tile" type="button" data-item-id="0" title="R. Delegate #01 (42.6 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="0" title="R. Delegate #01 (48.0 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-01.avif" alt="R. Delegate variant 01" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge anchor">#01 ANCHOR</span>
-              <span class="size-tag">42.6 KB</span>
+              <img src="avatars/delegate/delegate-01.avif" alt="R. Delegate independent run 01" width="512" height="512" loading="eager" decoding="async" />
+              <span class="badge">#01</span>
+              <span class="size-tag">48.0 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="1" title="R. Delegate #02 (41.7 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="1" title="R. Delegate #02 (51.3 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-02.avif" alt="R. Delegate variant 02" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-02.avif" alt="R. Delegate independent run 02" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#02</span>
-              <span class="size-tag">41.7 KB</span>
+              <span class="size-tag">51.3 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="2" title="R. Delegate #03 (42.6 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="2" title="R. Delegate #03 (54.7 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-03.avif" alt="R. Delegate variant 03" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-03.avif" alt="R. Delegate independent run 03" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#03</span>
-              <span class="size-tag">42.6 KB</span>
+              <span class="size-tag">54.7 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="3" title="R. Delegate #04 (41.9 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="3" title="R. Delegate #04 (47.9 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-04.avif" alt="R. Delegate variant 04" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-04.avif" alt="R. Delegate independent run 04" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#04</span>
-              <span class="size-tag">41.9 KB</span>
+              <span class="size-tag">47.9 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="4" title="R. Delegate #05 (42.8 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="4" title="R. Delegate #05 (53.9 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-05.avif" alt="R. Delegate variant 05" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-05.avif" alt="R. Delegate independent run 05" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#05</span>
-              <span class="size-tag">42.8 KB</span>
+              <span class="size-tag">53.9 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="5" title="R. Delegate #06 (44.8 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="5" title="R. Delegate #06 (52.4 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-06.avif" alt="R. Delegate variant 06" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-06.avif" alt="R. Delegate independent run 06" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#06</span>
-              <span class="size-tag">44.8 KB</span>
+              <span class="size-tag">52.4 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="6" title="R. Delegate #07 (41.7 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="6" title="R. Delegate #07 (53.5 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-07.avif" alt="R. Delegate variant 07" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-07.avif" alt="R. Delegate independent run 07" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#07</span>
-              <span class="size-tag">41.7 KB</span>
+              <span class="size-tag">53.5 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="7" title="R. Delegate #08 (41.4 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="7" title="R. Delegate #08 (50.3 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-08.avif" alt="R. Delegate variant 08" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-08.avif" alt="R. Delegate independent run 08" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#08</span>
-              <span class="size-tag">41.4 KB</span>
+              <span class="size-tag">50.3 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="8" title="R. Delegate #09 (42.3 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="8" title="R. Delegate #09 (50.7 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-09.avif" alt="R. Delegate variant 09" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-09.avif" alt="R. Delegate independent run 09" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#09</span>
-              <span class="size-tag">42.3 KB</span>
+              <span class="size-tag">50.7 KB</span>
             </div>
           </button>
-          <button class="tile" type="button" data-item-id="9" title="R. Delegate #10 (42.9 KB) — click to zoom">
+          <button class="tile" type="button" data-item-id="9" title="R. Delegate #10 (52.4 KB) — click to zoom">
             <div class="thumb-wrap">
-              <img src="avatars/delegate/delegate-10.avif" alt="R. Delegate variant 10" width="512" height="512" loading="eager" decoding="async" />
+              <img src="avatars/delegate/delegate-10.avif" alt="R. Delegate independent run 10" width="512" height="512" loading="eager" decoding="async" />
               <span class="badge">#10</span>
-              <span class="size-tag">42.9 KB</span>
+              <span class="size-tag">52.4 KB</span>
             </div>
           </button>
       </div>
     </section>
-    <section class="persona-row" id="engineer">
-      <div class="row-head">
-        <div class="row-title-group">
-          <h2>R. Engineer</h2>
-          <span class="pill pill-desk">Video Desk</span>
-        </div>
-        <details class="spec-drawer">
-          <summary>Character Description</summary>
-          <pre>## Immutable Visual Identity (Fixed Character Sheet — Never Drift)
 
-- **Head and brow:** Practical, sturdy, broad-browed working-man robot head seated squarely beneath the wool flat cap (zero organic hair).
-- **Cheeks and jaw:** Broad, sturdy, square-set working-man jawline wrapped in one completely solid, closed, smooth unbroken matte-porcelain cheek shell; ZERO dark hollow jaw slots, ZERO recessed diagonal cheek cutouts, and ZERO side-jaw cavities. Heavy dark mechanical joints appear strictly on the neck cylinder below the jawline.
-- **Optics and mouth:** Direct, steady recessed optical lenses with rugged dark lens bezels, a solid straight nose bridge, and a calm pragmatic horizontal mouth seam.
-- **Neck:** Heavy-duty dark mechanical neck cylinder and hinge collar visible above the shirt collar.
+    <section class="prompts-panel">
+      <div class="spec-card">
+        <h3>Character Prompt (R. Delegate)</h3>
+        <pre>## Immutable Visual Identity (Prompt-Locked Character Specification)
 
-## Signature Attire &amp; Props (Always Present)
-
-- **Herringbone wool flat cap:** Textured dark herringbone wool working-man flat cap fitted neatly over the cranial dome.
-- **Workshop Oxford shirt and pocket pen:** Crisp collared Oxford button-down shirt with a dark knit necktie and a slender metallic pen clipped to the chest pocket.
-
-## Safe Regeneration Variations (Keep Exact Face &amp; Flat Cap, Vary Presentation)
-
-- **Pose &amp; framing:** Three-quarter right, three-quarter left, or direct workshop bench stance with steady, pragmatic gaze.
-- **Wardrobe variations:** Long-sleeve Oxford shirt alone, sleeves neatly rolled to forearms showing dark wrist actuators, unbuttoned dark canvas or wool shop waistcoat layered over the Oxford shirt, or subtle tweed vs. herringbone flat-cap texture.
-- **Background variations (airy 2H pencil):** Sunlit industrial engineering workshop with factory windows and overhead steel trusses, drafting workbench corner, or machine-shop blueprint shelf fading softly into untouched paper with zero text.</pre>
-        </details>
+- **Role &amp; demeanor:** Dignified, seasoned senior-statesman male humanoid robot. Calm, solemn, authoritative institutional presence with **strictly NO smile** (straight, neutral, closed sculpted robotic lips) and **strictly NO facial hair** (clean geometric chin and upper lip).
+- **Framing &amp; geometry:** Tight, monumental **chest-up portrait ONLY** filling the `1:1` square edge-to-edge. **Eyes positioned precisely one-third of the way down from the top edge** (`~33%` from top), head turned in a poised slight three-quarter angle (roughly 15–25 degrees) gazing calmly forward/slightly off-axis. **Both tailored suit shoulders clearly visible** inside the frame and anchored solidly all the way down to the bottom edge (spanning ~85% of the bottom width, zero floating oval vignette, zero hands or torso below upper chest).
+- **Head, skull seams, and face:** Smoothly contoured matte off-white/pale-grey ceramic-metallic cranium (bare dome, zero hat, zero organic hair) articulated by crisp, fine 2H architectural panel seam lines running symmetrically across the crown, temples, brow ridge, nose bridge, and angular jawline, shaded with delicate fine pencil crosshatching. Deep-set, solemn circular optical lens eyes with detailed concentric iris rings and dark pupils under a composed, straight brow ridge. Precision machined multi-ring circular acoustic ear pod visible on the temple.
+- **Mechanical neck:** Dark graphite-shaded articulated mechanical neck column with stacked horizontal segmented cervical plates at the throat flanked by dark cylindrical hydraulic pistons and braided cables rising cleanly out of the crisp white shirt collar.
+- **Signature wardrobe:**
+  - **Crisp bright white spread-collar dress shirt** with clean pointed collar tips and subtle fine pencil fabric shading.
+  - **Dark charcoal/black woven silk necktie tied in a substantial, broad, symmetric Double Windsor knot** filling the spread white collar cleanly, with a crisp centered vertical dimple directly below the knot.
+  - **Tailored dark charcoal worsted-wool single-breasted suit jacket** with crisp notched lapels and rich, velvety 4B/6B graphite crosshatching showing fine worsted textile grain, extending solidly to the bottom border across the upper chest and shoulders.
+- **Full-bleed architectural background (whisper-light 2H drafting pencil, edge-to-edge):** Bright, airy grand parliamentary library and council gallery drawn in ultra-delicate, whisper-light 2H architectural pencil lines extending all the way into all four corners over continuous cold-press drawing paper grain (keeping the background noticeably lighter and airier than the high-contrast foreground subject, with zero white corner fade): tall arched mullioned gallery windows curving along one side, a sweeping classical curved mezzanine balustrade, and multi-tiered floor-to-ceiling neoclassical library bookshelves and curved council desks along the opposite side, with strictly zero readable text.</pre>
       </div>
-      <div class="strip">
-        
-          <button class="tile" type="button" data-item-id="10" title="R. Engineer #01 (42.3 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-01.avif" alt="R. Engineer variant 01" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge anchor">#01 ANCHOR</span>
-              <span class="size-tag">42.3 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="11" title="R. Engineer #02 (42.5 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-02.avif" alt="R. Engineer variant 02" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#02</span>
-              <span class="size-tag">42.5 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="12" title="R. Engineer #03 (43.9 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-03.avif" alt="R. Engineer variant 03" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#03</span>
-              <span class="size-tag">43.9 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="13" title="R. Engineer #04 (43.6 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-04.avif" alt="R. Engineer variant 04" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#04</span>
-              <span class="size-tag">43.6 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="14" title="R. Engineer #05 (43.6 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-05.avif" alt="R. Engineer variant 05" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#05</span>
-              <span class="size-tag">43.6 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="15" title="R. Engineer #06 (42.9 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-06.avif" alt="R. Engineer variant 06" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#06</span>
-              <span class="size-tag">42.9 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="16" title="R. Engineer #07 (45.6 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-07.avif" alt="R. Engineer variant 07" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#07</span>
-              <span class="size-tag">45.6 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="17" title="R. Engineer #08 (43.0 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-08.avif" alt="R. Engineer variant 08" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#08</span>
-              <span class="size-tag">43.0 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="18" title="R. Engineer #09 (45.8 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-09.avif" alt="R. Engineer variant 09" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#09</span>
-              <span class="size-tag">45.8 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="19" title="R. Engineer #10 (42.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/engineer/engineer-10.avif" alt="R. Engineer variant 10" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#10</span>
-              <span class="size-tag">42.7 KB</span>
-            </div>
-          </button>
-      </div>
-    </section>
-    <section class="persona-row" id="student">
-      <div class="row-head">
-        <div class="row-title-group">
-          <h2>R. Student</h2>
-          <span class="pill pill-desk">Video Desk</span>
-        </div>
-        <details class="spec-drawer">
-          <summary>Character Description</summary>
-          <pre>## Immutable Visual Identity (Fixed Character Sheet — Never Drift)
+      <div class="spec-card">
+        <h3>Shared Robot Portrait Rules</h3>
+        <pre># Tier 2: General Principles for Synthetic Desk Robot Portraits
 
-- **Proportions:** Compact, lean young-adult university student proportions with lighter shoulders and an alert, curious posture.
-- **Head and brow:** Sleek rounded-oval matte-porcelain head with a smooth sculpted brushed-composite brow cap (zero organic hair).
-- **Cheeks and jaw:** Smooth, continuous, gently rounded young-adult matte-porcelain cheeks and neat tapered chin forming one closed solid ceramic faceplate; ZERO dark hollow cheek slots, ZERO recessed jaw cutouts, and ZERO dark side-jaw cavities. Exposed dark mechanical joints appear strictly on the neck and the exposed mechanical arms.
-- **Optics and mouth:** Bright, inquisitive round optical camera-lens eyes with crisp glass-lens highlights, a slender nose bridge, and an attentive composed horizontal mouth seam.
+Applies to all 7 synthetic Newsroom persona avatars (persona, persona, persona, persona, persona, persona, persona). Builds on Tier 1 (`art-style.md`) while enforcing strict full-bleed square portrait framing and prompt-driven character consistency across independent regenerations.
 
-## Signature Attire &amp; Props (Always Present — NO TIE)
+## Full-Bleed Square Composition &amp; Framing (Overrides Outer-Edge Vignette Fade)
 
-- **Strictly NO necktie, NO bow tie, NO formal suit jacket:** Dress R. Student casually like a real early-20s computer-science university student, NEVER in a tie or formal executive attire.
-- **Open-collar short-sleeve campus shirt:** Crisp light short-sleeve button-down Oxford or chambray shirt worn with the top collar button casually unbuttoned (zero tie), OR a neat short-sleeve knit polo / open-collar campus shirt over a plain tee.
-- **Visible mechanical arms (mandatory framing):** Frame wide enough (mid-torso up) that BOTH exposed mechanical robot arms (segmented matte-porcelain forearm and bicep plates, dark shoulder and elbow ball joints, and internal actuators) emerge unmistakably from the short sleeves.
-- **Campus prop:** Plain closed hardcover notebook or canvas backpack strap resting naturally over one shoulder (zero readable text).
+- **Edge-to-edge image content:** Fill the entire `1:1` square canvas all the way to all four edges with textured cold-press drawing paper grain and illustration content. Extend the light 2H architectural background cleanly to the left and right edges, and anchor the subject&#x27;s dark suit/clothing and shoulders solidly to the bottom border. **Strictly NO floating oval vignette, NO white empty border margin, and NO fading the suit or shoulders into white mist above the bottom edge.**
+- **Eye line at one-third from top:** Position the horizontal center line of the robot&#x27;s eyes cleanly at **one-third of the way down from the top edge** (`~33%` from top). Keep the crown of the head (or hat) comfortably near the top (~`6%–10%` breathing room) so the portrait has strong editorial presence even at small thumbnail sizes (`44px`–`138px`).
+- **Chest-up portrait ONLY with visible shoulders:** Frame strictly from the **upper chest up** (cropped cleanly across the upper sternum at the bottom border). Keep **both shoulders clearly visible** inside the frame width (broad, grounded shoulders spanning ~`80%–90%` of the lower frame). **Never** pull back to waist-up framing, and **never** show hands, desks, notebooks, or held props.
+- **No smiles:** Render a calm, composed, serious, dignified editorial expression with straight, neutral, closed robotic lips. **Strictly NO smiling, grinning, or upturned mouth corners.**
 
-## Safe Regeneration Variations (Keep Exact Young-Adult Face &amp; Exposed Arms, Vary Presentation)
+## Shared Humanoid-Robot Anatomy &amp; Craft
 
-- **Pose &amp; framing:** Three-quarter left holding a plain closed textbook, three-quarter right seated at a lecture desk, or relaxed mid-torso campus stance with canvas backpack strap.
-- **Wardrobe variations (always tie-free):** Open-collar crisp white short-sleeve Oxford shirt, textured light-grey chambray short-sleeve button-down with unbuttoned collar, or neat short-sleeve collared knit campus polo — always showing both exposed mechanical robot arms.
-- **Background variations (airy 2H pencil):** Sunlit tiered university lecture hall, campus campus study library with tall arched windows, or bright university engineering lab studio fading softly into untouched paper with zero text.</pre>
-        </details>
-      </div>
-      <div class="strip">
-        
-          <button class="tile" type="button" data-item-id="20" title="R. Student #01 (33.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-01.avif" alt="R. Student variant 01" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge anchor">#01 ANCHOR</span>
-              <span class="size-tag">33.7 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="21" title="R. Student #02 (36.3 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-02.avif" alt="R. Student variant 02" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#02</span>
-              <span class="size-tag">36.3 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="22" title="R. Student #03 (31.9 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-03.avif" alt="R. Student variant 03" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#03</span>
-              <span class="size-tag">31.9 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="23" title="R. Student #04 (36.6 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-04.avif" alt="R. Student variant 04" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#04</span>
-              <span class="size-tag">36.6 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="24" title="R. Student #05 (37.0 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-05.avif" alt="R. Student variant 05" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#05</span>
-              <span class="size-tag">37.0 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="25" title="R. Student #06 (35.0 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-06.avif" alt="R. Student variant 06" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#06</span>
-              <span class="size-tag">35.0 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="26" title="R. Student #07 (36.6 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-07.avif" alt="R. Student variant 07" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#07</span>
-              <span class="size-tag">36.6 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="27" title="R. Student #08 (32.4 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-08.avif" alt="R. Student variant 08" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#08</span>
-              <span class="size-tag">32.4 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="28" title="R. Student #09 (32.4 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-09.avif" alt="R. Student variant 09" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#09</span>
-              <span class="size-tag">32.4 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="29" title="R. Student #10 (34.9 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/student/student-10.avif" alt="R. Student variant 10" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#10</span>
-              <span class="size-tag">34.9 KB</span>
-            </div>
-          </button>
-      </div>
-    </section>
-    <section class="persona-row" id="analyst">
-      <div class="row-head">
-        <div class="row-title-group">
-          <h2>R. Analyst</h2>
-          <span class="pill pill-desk">Analysis Desk</span>
-        </div>
-        <details class="spec-drawer">
-          <summary>Character Description</summary>
-          <pre>## Immutable Visual Identity (Fixed Character Sheet — Never Drift)
+- **No facial hair on any robot:** **Zero mustaches, zero beards, zero stubble, and zero sculpted metallic mustache plates** on every synthetic robot persona without exception.
+- **Gender presentation:** **Events Desk (`R. Correspondent`, persona) is the ONLY female robot persona.** All other synthetic personas use clean masculine/classic institutional humanoid-robot proportions.
+- **Zero organic hair:** Sculpted matte off-white/pale-grey ceramic-metallic cranial domes and precision mechanical joints only — never organic human hair.
+- **Fine architectural panel seams:** Model the robotic head with crisp, delicate mechanical/architectural panel seam lines and subtle sculpted facial planes across the cranium, brow ridge, nose bridge, cheekbones, and jawline, shaded with fine directional pencil hatching. Avoid plastic airbrushing and avoid copy-pasting identical oversized dark cheek-jaw cutout holes across different personas.
+- **Optical eyes, ear pods, and mechanical neck:** Expressive, serious recessed optical lens eyes with crisp concentric iris rings; precision machined circular acoustic ear discs at the temples; dark articulated mechanical neck column with segmented central cervical plates flanked by dark braided/hydraulic cables rising cleanly out of the shirt collar.
+- **Pencil &amp; paper craft:** Fine 2H architectural drafting pencil linework for the paneled skull seams and full-bleed background room architecture; rich, velvety 4B and 6B graphite directional crosshatching with realistic fabric weave grain on dark wool coats, jackets, vests, and neckties; visible cold-press off-white drawing paper tooth across the entire square.
+- **Zero stray text:** Strictly zero readable letters, labels, signs, or signatures anywhere in the background or on clothing.
 
-- **Head and brow:** Broad, commanding Bismarck-inspired cranium with heavy stern sculpted matte-metal brow plates (zero organic hair).
-- **Cheeks and jaw:** Heavy, noble, full solid Bismarck-like jawline wrapped in one completely smooth, closed, unbroken matte-porcelain cheek shell from cheekbones to ear; ZERO dark hollow jaw cutouts, ZERO recessed diagonal cheek slots, and ZERO exposed cheek cables. Dark mechanical joints appear strictly at the neck column beneath the standing collar.
-- **Signature mustache plate:** Prominent, finely faceted sculpted brushed-metal walrus mustache plate mounted cleanly across the upper lip (strictly matte metal, never organic hair).
-- **Optics:** Deep-set, stoic, dark recessed optical lenses beneath the stern brow overhang.
+## Prompt-Driven Regeneration Consistency
 
-## Signature Attire &amp; Props (Always Present)
-
-- **Bismarck-inspired Prussian peaked cap:** Structured *Schirmmuetze* peaked cap with a light crown, dark band, clean dark visor, and small round matte-metal cockade emblem.
-- **Double-breasted frock coat:** Formal dark wool double-breasted frock coat with a crisp high standing collar, metallic button rows, and braided shoulder epaulettes.
-
-## Safe Regeneration Variations (Keep Exact Face, Mustache Plate &amp; Cap, Vary Presentation)
-
-- **Pose &amp; framing:** Three-quarter right, three-quarter left, or stern chest-up strategist stance with subtle head turn.
-- **Wardrobe variations:** Double-breasted dark worsted wool frock coat, subtly textured heavy military-grade melton wool coat with folded lapel collar option, varied braided epaulette crosshatching, or high-contrast sunlit rim shading on the cap crown.
-- **Background variations (airy 2H pencil):** Sunlit strategic map room with tall arched windows, architectural wall paneling and faint map-table contours, or institutional archive study fading softly into untouched paper with zero text.</pre>
-        </details>
-      </div>
-      <div class="strip">
-        
-          <button class="tile" type="button" data-item-id="30" title="R. Analyst #01 (42.5 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-01.avif" alt="R. Analyst variant 01" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge anchor">#01 ANCHOR</span>
-              <span class="size-tag">42.5 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="31" title="R. Analyst #02 (42.3 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-02.avif" alt="R. Analyst variant 02" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#02</span>
-              <span class="size-tag">42.3 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="32" title="R. Analyst #03 (42.9 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-03.avif" alt="R. Analyst variant 03" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#03</span>
-              <span class="size-tag">42.9 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="33" title="R. Analyst #04 (42.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-04.avif" alt="R. Analyst variant 04" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#04</span>
-              <span class="size-tag">42.7 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="34" title="R. Analyst #05 (42.8 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-05.avif" alt="R. Analyst variant 05" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#05</span>
-              <span class="size-tag">42.8 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="35" title="R. Analyst #06 (43.2 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-06.avif" alt="R. Analyst variant 06" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#06</span>
-              <span class="size-tag">43.2 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="36" title="R. Analyst #07 (41.8 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-07.avif" alt="R. Analyst variant 07" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#07</span>
-              <span class="size-tag">41.8 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="37" title="R. Analyst #08 (44.8 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-08.avif" alt="R. Analyst variant 08" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#08</span>
-              <span class="size-tag">44.8 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="38" title="R. Analyst #09 (44.1 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-09.avif" alt="R. Analyst variant 09" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#09</span>
-              <span class="size-tag">44.1 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="39" title="R. Analyst #10 (43.1 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/analyst/analyst-10.avif" alt="R. Analyst variant 10" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#10</span>
-              <span class="size-tag">43.1 KB</span>
-            </div>
-          </button>
-      </div>
-    </section>
-    <section class="persona-row" id="correspondent">
-      <div class="row-head">
-        <div class="row-title-group">
-          <h2>R. Correspondent</h2>
-          <span class="pill pill-desk">Events Desk</span>
-        </div>
-        <details class="spec-drawer">
-          <summary>Character Description</summary>
-          <pre>## Immutable Visual Identity (Fixed Character Sheet — Never Drift)
-
-- **Feminine sculptural faceplates:** Refined, unmistakable **female** humanoid robot beat reporter with graceful, slender oval-to-tapered matte-porcelain cheekbones, delicate tapered chin, gently arched sculpted matte-metal brow plates, and poised feminine facial proportions (zero organic hair — smooth sculpted matte-porcelain cranial shell tucked neatly beneath the fedora).
-- **Solid unbroken cheeks:** Completely smooth, closed, continuous matte-porcelain cheeks and slender jawline forming one unbroken ceramic shell from cheekbone to chin; ZERO dark hollow cheek cutouts, ZERO recessed diagonal jaw slots, and ZERO exposed cheek machinery. Dark articulated mechanical joints appear strictly on the slender neck column below the collar.
-- **Optics and mouth:** Alert, expressive recessed round camera-shutter optical lenses with crisp delicate eyelid-plate contours, a slender sculpted porcelain nose bridge, and a composed, intelligent horizontal mouth line.
-- **Ear details:** Small subtle circular metallic stud-like acoustic ear discs beneath the fedora brim.
-
-## Signature Attire &amp; Props (Always Present)
-
-- **Classic press fedora:** Structured dark wool felt press fedora with a neat creased crown, cleanly snapped brim, and plain dark grosgrain hatband (strictly zero readable press-card text).
-- **Tailored women&#x27;s double-breasted trench coat:** Classic belted women&#x27;s trench coat with crisp storm lapels and neat shoulder tabs worn over dignified women&#x27;s formalwear — an ivory collared silk blouse with a neatly knotted dark silk neck scarf / day cravat (NEVER a men&#x27;s broad suit tie).
-
-## Safe Regeneration Variations (Keep Exact Female Face, Fedora &amp; Trench Coat, Vary Presentation)
-
-- **Pose &amp; framing:** Left-facing three-quarter reporter stance, right-facing three-quarter stance looking calmly toward the viewer, or poised chest-up field-correspondent turn with slightly upturned storm collar.
-- **Wardrobe variations:** Fine gabardine vs. subtle herringbone trench coat weave, neatly knotted silk neck scarf vs. softly draped silk cravat collar over ivory blouse, trench collar flat vs. gently turned up, or subtle dark cardigan/blazer visible beneath the open trench lapels.
-- **Background variations (airy 2H pencil):** Sunlit international conference auditorium with curved gallery seating, bright grand convention hall atrium with arched skylight trusses, or grand conference foyer windows fading softly into untouched paper with zero text.</pre>
-        </details>
-      </div>
-      <div class="strip">
-        
-          <button class="tile" type="button" data-item-id="40" title="R. Correspondent #01 (42.0 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-01.avif" alt="R. Correspondent variant 01" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge anchor">#01 ANCHOR</span>
-              <span class="size-tag">42.0 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="41" title="R. Correspondent #02 (41.5 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-02.avif" alt="R. Correspondent variant 02" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#02</span>
-              <span class="size-tag">41.5 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="42" title="R. Correspondent #03 (44.3 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-03.avif" alt="R. Correspondent variant 03" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#03</span>
-              <span class="size-tag">44.3 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="43" title="R. Correspondent #04 (43.2 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-04.avif" alt="R. Correspondent variant 04" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#04</span>
-              <span class="size-tag">43.2 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="44" title="R. Correspondent #05 (42.8 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-05.avif" alt="R. Correspondent variant 05" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#05</span>
-              <span class="size-tag">42.8 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="45" title="R. Correspondent #06 (43.2 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-06.avif" alt="R. Correspondent variant 06" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#06</span>
-              <span class="size-tag">43.2 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="46" title="R. Correspondent #07 (40.9 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-07.avif" alt="R. Correspondent variant 07" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#07</span>
-              <span class="size-tag">40.9 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="47" title="R. Correspondent #08 (40.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-08.avif" alt="R. Correspondent variant 08" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#08</span>
-              <span class="size-tag">40.7 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="48" title="R. Correspondent #09 (40.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-09.avif" alt="R. Correspondent variant 09" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#09</span>
-              <span class="size-tag">40.7 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="49" title="R. Correspondent #10 (42.9 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/correspondent/correspondent-10.avif" alt="R. Correspondent variant 10" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#10</span>
-              <span class="size-tag">42.9 KB</span>
-            </div>
-          </button>
-      </div>
-    </section>
-    <section class="persona-row" id="curator">
-      <div class="row-head">
-        <div class="row-title-group">
-          <h2>R. Curator</h2>
-          <span class="pill pill-desk">Wire Desk</span>
-        </div>
-        <details class="spec-drawer">
-          <summary>Character Description</summary>
-          <pre>## Immutable Visual Identity (Fixed Character Sheet — Never Drift)
-
-- **Head and brow:** Streamlined, slightly narrower newsroom-archivist cranium with a sleek central matte-metal crown rib running front-to-back and a clean, straight visor-like brow overhang (zero organic hair).
-- **Cheeks and jaw:** Smooth, continuous, closed convex matte-porcelain lower face shell tapering neatly to a slim rounded-trapezoid chin; completely solid from cheekbones to jaw edge with ZERO dark recessed cheek-jaw slots, ZERO hollow cheek cutouts, and ZERO exposed jaw pistons. Keep dark mechanical tubing strictly on the neck column.
-- **Distinguishing ear receivers:** Twin flat circular brushed-metal acoustic receiver discs mounted cleanly at the temples/ears (a quiet telegraph wire-desk detail).
-- **Optics and mouth:** Alert, slightly wider-set dual-ring precision optical camera lenses with fine concentric lens rings, a slender vertical nose ridge, and a composed minimal mechanical mouth slit.
-- **Neck:** Compact dark mechanical neck column with fine braided-cable detailing visible just above the collar.
-
-## Signature Attire &amp; Props (Always Present)
-
-- **Newsroom waistcoat &amp; bow tie:** Tailored dark wool buttoned waistcoat worn over a crisp light collared dress shirt with a neatly knotted dark silk bow tie, plus a slender metallic stylus clipped to the waistcoat pocket (with tailored wool jacket worn open or draped cleanly).
-
-## Safe Regeneration Variations (Keep Exact Face, Crown Rib, Ear Discs &amp; Bow Tie, Vary Presentation)
-
-- **Pose &amp; framing:** Three-quarter left, three-quarter right, or brisk upright wire-editor stance with attentive gaze.
-- **Wardrobe variations:** Open dark wool blazer over waistcoat, waistcoat alone over crisp rolled-cuff shirt, herringbone vs. fine twill vest texture, or solid vs. fine pin-dot silk bow tie.
-- **Background variations (airy 2H pencil):** Sunlit institutional wire-dispatch room with tall gridded daylight windows, slim archival filing racks and telegraph/ticker desk silhouettes, or newsroom wall-clock alcove fading softly into untouched paper with zero text.</pre>
-        </details>
-      </div>
-      <div class="strip">
-        
-          <button class="tile" type="button" data-item-id="50" title="R. Curator #01 (36.8 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-01.avif" alt="R. Curator variant 01" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge anchor">#01 ANCHOR</span>
-              <span class="size-tag">36.8 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="51" title="R. Curator #02 (37.5 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-02.avif" alt="R. Curator variant 02" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#02</span>
-              <span class="size-tag">37.5 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="52" title="R. Curator #03 (40.3 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-03.avif" alt="R. Curator variant 03" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#03</span>
-              <span class="size-tag">40.3 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="53" title="R. Curator #04 (38.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-04.avif" alt="R. Curator variant 04" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#04</span>
-              <span class="size-tag">38.7 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="54" title="R. Curator #05 (37.3 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-05.avif" alt="R. Curator variant 05" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#05</span>
-              <span class="size-tag">37.3 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="55" title="R. Curator #06 (37.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-06.avif" alt="R. Curator variant 06" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#06</span>
-              <span class="size-tag">37.7 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="56" title="R. Curator #07 (37.8 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-07.avif" alt="R. Curator variant 07" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#07</span>
-              <span class="size-tag">37.8 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="57" title="R. Curator #08 (39.8 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-08.avif" alt="R. Curator variant 08" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#08</span>
-              <span class="size-tag">39.8 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="58" title="R. Curator #09 (38.4 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-09.avif" alt="R. Curator variant 09" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#09</span>
-              <span class="size-tag">38.4 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="59" title="R. Curator #10 (38.1 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/curator/curator-10.avif" alt="R. Curator variant 10" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#10</span>
-              <span class="size-tag">38.1 KB</span>
-            </div>
-          </button>
-      </div>
-    </section>
-    <section class="persona-row" id="clerk">
-      <div class="row-head">
-        <div class="row-title-group">
-          <h2>R. Clerk</h2>
-          <span class="pill pill-desk">Mailroom Desk</span>
-        </div>
-        <details class="spec-drawer">
-          <summary>Character Description</summary>
-          <pre>## Immutable Visual Identity (Fixed Character Sheet — Never Drift)
-
-- **Proportions:** Compact, brisk junior-clerk proportions — youthful, attentive, and neatly poised, distinct from the senior statesmen and from the casual university student.
-- **Head and brow:** Clean, rounded-dome matte-porcelain cranium with a neat narrow sculpted matte-metal band across the forehead (zero organic hair).
-- **Cheeks and jaw:** Smooth, solid, closed unbroken matte-porcelain cheeks tapering cleanly to a neat modest rounded chin; ZERO dark hollow cheek slots, ZERO recessed diagonal jaw cutouts, and ZERO exposed jaw gears. Exposed dark mechanical joints appear strictly on the slender neck column beneath the collar.
-- **Optics and mouth:** Bright, diligent, slightly larger circular optical camera lenses with clean concentric brass-graphite lens rings, a small precise nose ridge, and an earnest composed horizontal mouth line.
-
-## Signature Attire &amp; Props (Always Present)
-
-- **Archival clerk eyeshade visor:** Classic structured mailroom-clerk brimmed eyeshade visor (translucent-style graphite shaded brim with clean headband) seated squarely above the brow — R. Clerk&#x27;s unmistakable signature prop.
-- **Mailroom clerk attire:** Crisp white collared dress shirt worn beneath a neat dark buttoned wool vest or structured cardigan (no heavy executive suit jacket), with a dark pencil neatly clipped to the vest pocket and classic clerk sleeve garters when forearms are visible.
-
-## Safe Regeneration Variations (Keep Exact Young-Clerk Face &amp; Eyeshade Visor, Vary Presentation)
-
-- **Pose &amp; framing:** Three-quarter left, three-quarter right, or brisk upright sorting-desk posture holding a neatly twine-tied bundle of blank archival sheets (strictly zero readable text on papers).
-- **Wardrobe variations:** Buttoned dark wool clerk vest over crisp collared shirt with narrow dark knit tie or tidy small bow tie, fine dark wool cardigan over open-collar white shirt, or subtle tweed vest texture while always retaining the signature eyeshade visor.
-- **Background variations (airy 2H pencil):** Sunlit institutional mailroom with tall pigeonhole sorting cubbies, wooden mail-sorting counter and brass postal scale silhouette, or bright archival paper-vault corridor fading softly into untouched paper with zero text.</pre>
-        </details>
-      </div>
-      <div class="strip">
-        
-          <button class="tile" type="button" data-item-id="60" title="R. Clerk #01 (39.5 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-01.avif" alt="R. Clerk variant 01" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge anchor">#01 ANCHOR</span>
-              <span class="size-tag">39.5 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="61" title="R. Clerk #02 (43.6 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-02.avif" alt="R. Clerk variant 02" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#02</span>
-              <span class="size-tag">43.6 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="62" title="R. Clerk #03 (42.0 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-03.avif" alt="R. Clerk variant 03" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#03</span>
-              <span class="size-tag">42.0 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="63" title="R. Clerk #04 (38.0 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-04.avif" alt="R. Clerk variant 04" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#04</span>
-              <span class="size-tag">38.0 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="64" title="R. Clerk #05 (41.0 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-05.avif" alt="R. Clerk variant 05" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#05</span>
-              <span class="size-tag">41.0 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="65" title="R. Clerk #06 (39.6 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-06.avif" alt="R. Clerk variant 06" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#06</span>
-              <span class="size-tag">39.6 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="66" title="R. Clerk #07 (41.0 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-07.avif" alt="R. Clerk variant 07" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#07</span>
-              <span class="size-tag">41.0 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="67" title="R. Clerk #08 (40.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-08.avif" alt="R. Clerk variant 08" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#08</span>
-              <span class="size-tag">40.7 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="68" title="R. Clerk #09 (41.6 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-09.avif" alt="R. Clerk variant 09" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#09</span>
-              <span class="size-tag">41.6 KB</span>
-            </div>
-          </button>
-          <button class="tile" type="button" data-item-id="69" title="R. Clerk #10 (39.7 KB) — click to zoom">
-            <div class="thumb-wrap">
-              <img src="avatars/clerk/clerk-10.avif" alt="R. Clerk variant 10" width="512" height="512" loading="eager" decoding="async" />
-              <span class="badge">#10</span>
-              <span class="size-tag">39.7 KB</span>
-            </div>
-          </button>
+- **Similarity comes from the prompt, not shared state:** Each regeneration must be executed as an independent, stateless prompt-only call with **zero reference images** and **zero shared session history**. Every persona&#x27;s Tier 3 specification (`per-persona prompt files`) locks the exact facial geometry, head seams, headwear, collar/tie, jacket cut, and architectural room so independent runs reliably depict the same recognizable robot without photocopying a single static pose.</pre>
       </div>
     </section>
   </main>
 
   <footer>
-    70/70 monochrome pass &middot; 512&times;512 AVIF (q=68, &le; 65 KB budget).
+    10/10 monochrome pass &middot; 512&times;512 AVIF (q=68, &le; 65 KB budget) &middot; zero reference images.
   </footer>
 
   <dialog id="lightbox">
-    <div class="lb-body">
-      <div class="lb-img-wrap"><img id="lb-img" src="" alt="" /></div>
-      <div class="lb-meta">
+    <div class="lb-wrap">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-bar">
         <div>
-          <h3 id="lb-title"></h3>
+          <div class="lb-title" id="lb-title"></div>
           <div class="lb-sub" id="lb-sub"></div>
-          <div class="lb-cue-label">Regeneration Variation Prompt</div>
-          <p class="lb-cue" id="lb-cue"></p>
         </div>
-        <div class="lb-nav">
-          <div>
-            <button class="lb-btn" id="lb-prev" type="button">&larr; Prev</button>
-            <button class="lb-btn" id="lb-next" type="button">Next &rarr;</button>
-          </div>
-          <button class="lb-btn" id="lb-close" type="button">Close (Esc)</button>
+        <div>
+          <button class="lb-btn" id="lb-prev" type="button">&larr; Prev</button>
+          <button class="lb-btn" id="lb-next" type="button">Next &rarr;</button>
+          <button class="lb-btn" id="lb-close" type="button">Close</button>
         </div>
       </div>
     </div>
   </dialog>
 
   <script>
-    const ITEMS = [{"id": 0, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 1, "src": "avatars/delegate/delegate-01.avif", "kb": 42.6, "is_anchor": true, "variation": "Three-quarter left diplomatic stance in a single-breasted worsted wool suit and solid woven necktie inside tall arched parliamentary library windows."}, {"id": 1, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 2, "src": "avatars/delegate/delegate-02.avif", "kb": 41.7, "is_anchor": false, "variation": "Three-quarter right stance in a three-piece dark wool suit with buttoned waistcoat and subtle geometric tie against classical gallery bookshelves."}, {"id": 2, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 3, "src": "avatars/delegate/delegate-03.avif", "kb": 42.6, "is_anchor": false, "variation": "Poised near-front statesman framing in fine dark twill wool suit with folded white pocket square and soft sunlit council-chamber arches behind."}, {"id": 3, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 4, "src": "avatars/delegate/delegate-04.avif", "kb": 41.9, "is_anchor": false, "variation": "Slight three-quarter left turn with deeper 6B lapel crosshatching and diagonal-ribbed silk tie against an airy tall-window civic reading room."}, {"id": 4, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 5, "src": "avatars/delegate/delegate-05.avif", "kb": 42.8, "is_anchor": false, "variation": "Three-quarter right contemplative pose in a herringbone wool suit jacket, crisp white spread-collar shirt, and dark knit tie beside classical library columns."}, {"id": 5, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 6, "src": "avatars/delegate/delegate-06.avif", "kb": 44.8, "is_anchor": false, "variation": "Dignified chest-up profile turning gently left in a double-breasted dark wool diplomatic jacket with neatly folded pocket square against sunlit civic hall galleries."}, {"id": 6, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 7, "src": "avatars/delegate/delegate-07.avif", "kb": 41.7, "is_anchor": false, "variation": "Warm morning side-lit three-quarter right framing in a charcoal pinstripe suit jacket, buttoned waistcoat, and understated dotted silk tie inside a sunlit parliamentary study."}, {"id": 7, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 8, "src": "avatars/delegate/delegate-08.avif", "kb": 41.4, "is_anchor": false, "variation": "Calm near-front portrait with subtle head tilt, fine worsted wool lapel shading, and a dark silk tie over crisp white shirt with vaulted gallery arches fading softly behind."}, {"id": 8, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 9, "src": "avatars/delegate/delegate-09.avif", "kb": 42.3, "is_anchor": false, "variation": "Three-quarter left stance wearing a tailored dark wool overcoat draped neatly over suit lapels and silk necktie inside an airy neoclassical foyer."}, {"id": 9, "title": "R. Delegate", "slug": "delegate", "desk": "Editorial Desk", "index": 10, "src": "avatars/delegate/delegate-10.avif", "kb": 42.9, "is_anchor": false, "variation": "Three-quarter right senior-statesman framing with bright sunlit paper rim-light along the left porcelain temple, single-breasted wool suit, and faint oak reading tables in 2H pencil."}, {"id": 10, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 1, "src": "avatars/engineer/engineer-01.avif", "kb": 42.3, "is_anchor": true, "variation": "Three-quarter left workshop stance in long-sleeve crisp Oxford shirt, dark knit tie, pocket pen, and herringbone wool flat cap beside sunlit factory windows."}, {"id": 11, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 2, "src": "avatars/engineer/engineer-02.avif", "kb": 42.5, "is_anchor": false, "variation": "Three-quarter right workbench angle in crisp Oxford shirt with sleeves neatly rolled above mechanical wrist joints, dark knit tie, and wool flat cap."}, {"id": 12, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 3, "src": "avatars/engineer/engineer-03.avif", "kb": 43.9, "is_anchor": false, "variation": "Direct pragmatic chest-up stance wearing an unbuttoned dark canvas shop waistcoat layered over the Oxford shirt, knit tie, pocket pen, and tweed flat cap."}, {"id": 13, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 4, "src": "avatars/engineer/engineer-04.avif", "kb": 43.6, "is_anchor": false, "variation": "Slight three-quarter left turn with crisp morning window rim-light across the herringbone flat cap and faint overhead steel workshop trusses in 2H pencil."}, {"id": 14, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 5, "src": "avatars/engineer/engineer-05.avif", "kb": 43.6, "is_anchor": false, "variation": "Three-quarter right pose in a buttoned dark utility shop vest over crisp Oxford shirt, dark knit tie, pocket calipers/pen, and charcoal wool flat cap beside tall industrial windows."}, {"id": 15, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 6, "src": "avatars/engineer/engineer-06.avif", "kb": 42.9, "is_anchor": false, "variation": "Alert near-front engineer portrait with sleeves rolled to mid-forearm showing articulated mechanical wrist linkages, crisp shirt, knit tie, and herringbone flat cap in a bright drafting studio."}, {"id": 16, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 7, "src": "avatars/engineer/engineer-07.avif", "kb": 45.6, "is_anchor": false, "variation": "Three-quarter left angle wearing a dark workwear chore jacket left open over the crisp Oxford shirt, knit tie, and wool flat cap with sunlit workbench racks sketched lightly behind."}, {"id": 17, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 8, "src": "avatars/engineer/engineer-08.avif", "kb": 43.0, "is_anchor": false, "variation": "Three-quarter right portrait with deeper 4B graphite shading across a tweed flat cap, fine diagonal-weave shirt collar, dark knit tie, and sunlit factory skylights."}, {"id": 18, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 9, "src": "avatars/engineer/engineer-09.avif", "kb": 45.8, "is_anchor": false, "variation": "Relaxed chest-up stance leaning slightly forward in crisp Oxford shirt, unbuttoned wool cardigan layered cleanly over a dark knit tie, pocket pen, and herringbone flat cap."}, {"id": 19, "title": "R. Engineer", "slug": "engineer", "desk": "Video Desk", "index": 10, "src": "avatars/engineer/engineer-10.avif", "kb": 42.7, "is_anchor": false, "variation": "Three-quarter left framing with bright sunlit backlight tracing the flat-cap brim and sculpted jaw plate, crisp rolled-sleeve shirt, dark knit tie, and airy drafting tables behind."}, {"id": 20, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 1, "src": "avatars/student/student-01.avif", "kb": 33.7, "is_anchor": true, "variation": "Three-quarter left campus stance wearing a crisp open-collar white short-sleeve button-down shirt (strictly NO tie) with both exposed mechanical arms visible, holding a plain closed notebook inside a sunlit lecture hall."}, {"id": 21, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 2, "src": "avatars/student/student-02.avif", "kb": 36.3, "is_anchor": false, "variation": "Three-quarter right study stance wearing a light-grey short-sleeve chambray button-down shirt with unbuttoned collar (strictly NO tie) and both exposed mechanical arms resting naturally on a library desk."}, {"id": 22, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 3, "src": "avatars/student/student-03.avif", "kb": 31.9, "is_anchor": false, "variation": "Relaxed mid-torso campus portrait wearing a neat short-sleeve collared knit campus polo (strictly NO tie) with a plain canvas backpack strap over one shoulder and both exposed mechanical arms clearly visible."}, {"id": 23, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 4, "src": "avatars/student/student-04.avif", "kb": 36.6, "is_anchor": false, "variation": "Three-quarter left lab stance in an unbuttoned-collar crisp short-sleeve Oxford shirt (strictly NO tie) showing both exposed mechanical arms clearly against tall university engineering-studio windows."}, {"id": 24, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 5, "src": "avatars/student/student-05.avif", "kb": 37.0, "is_anchor": false, "variation": "Three-quarter right campus framing wearing a clean light-heather crewneck cotton t-shirt layered under an open unbuttoned short-sleeve chambray overshirt (strictly NO tie), both mechanical arms clearly exposed, sunlit courtyard arches behind."}, {"id": 25, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 6, "src": "avatars/student/student-06.avif", "kb": 35.0, "is_anchor": false, "variation": "Alert near-front study-table portrait wearing a crisp open-collar short-sleeve shirt (strictly NO tie) with one exposed mechanical hand holding a plain pencil beside an open blank spiral notebook in a sunlit reading room."}, {"id": 26, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 7, "src": "avatars/student/student-07.avif", "kb": 36.6, "is_anchor": false, "variation": "Three-quarter left hallway stance wearing a light-grey short-sleeve collared polo (strictly NO tie) with a canvas messenger-bag strap crossing the chest and both articulated mechanical arms visible against tall seminar windows."}, {"id": 27, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 8, "src": "avatars/student/student-08.avif", "kb": 32.4, "is_anchor": false, "variation": "Three-quarter right lab-bench angle wearing an unbuttoned-collar white short-sleeve cotton shirt with chest pocket (strictly NO tie) and exposed mechanical arms clearly shown beside faint wooden drafting stools."}, {"id": 28, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 9, "src": "avatars/student/student-09.avif", "kb": 32.4, "is_anchor": false, "variation": "Cheerful mid-torso campus portrait wearing a soft knit short-sleeve collared campus pullover with open placket (strictly NO tie), backpack strap on right shoulder, and both mechanical arms visible in a sunlit lecture gallery."}, {"id": 29, "title": "R. Student", "slug": "student", "desk": "Video Desk", "index": 10, "src": "avatars/student/student-10.avif", "kb": 34.9, "is_anchor": false, "variation": "Three-quarter left sunlit-window stance wearing a crisp open-collar short-sleeve Oxford shirt (strictly NO tie) tucking a plain hardcover textbook under one exposed mechanical arm in a bright university atrium."}, {"id": 30, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 1, "src": "avatars/analyst/analyst-01.avif", "kb": 42.5, "is_anchor": true, "variation": "Three-quarter right strategist stance in the Prussian peaked cap (Schirmmuetze) and double-breasted dark worsted frock coat with braided epaulettes inside a sunlit map room."}, {"id": 31, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 2, "src": "avatars/analyst/analyst-02.avif", "kb": 42.3, "is_anchor": false, "variation": "Three-quarter left commanding angle in heavy dark melton wool frock coat with crisp standing collar and prominent metal mustache plate against arched study windows."}, {"id": 32, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 3, "src": "avatars/analyst/analyst-03.avif", "kb": 42.9, "is_anchor": false, "variation": "Poised near-front Bismarck framing with crisp directional 4B/6B shading on the standing collar, metallic button rows, and faint map-table contours behind."}, {"id": 33, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 4, "src": "avatars/analyst/analyst-04.avif", "kb": 42.7, "is_anchor": false, "variation": "Slight three-quarter right turn with bright sunlit paper highlights along the peaked-cap crown and braided shoulder epaulettes inside an institutional archive room."}, {"id": 34, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 5, "src": "avatars/analyst/analyst-05.avif", "kb": 42.8, "is_anchor": false, "variation": "Three-quarter left statesman angle in a high-collared dark wool tunic with twin vertical rows of matte metal buttons, braided shoulder boards, and Prussian peaked cap against tall vaulted library windows."}, {"id": 35, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 6, "src": "avatars/analyst/analyst-06.avif", "kb": 43.2, "is_anchor": false, "variation": "Three-quarter right analytical framing wearing a tailored dark wool strategic greatcoat with wide upturned collar over the standing-collar tunic and Prussian peaked cap inside a sunlit chart gallery."}, {"id": 36, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 7, "src": "avatars/analyst/analyst-07.avif", "kb": 41.8, "is_anchor": false, "variation": "Commanding chest-up near-front portrait with subtle head turn to the left, crisp 6B crosshatching along the glossy cap visor and sculpted mustache plate, against faint institutional wall cabinets."}, {"id": 37, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 8, "src": "avatars/analyst/analyst-08.avif", "kb": 44.8, "is_anchor": false, "variation": "Three-quarter right sunlit-window pose with clean diagonal morning light across the peaked-cap band, braided epaulettes, and double-breasted dark wool coat beside tall arched map-room windows."}, {"id": 38, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 9, "src": "avatars/analyst/analyst-09.avif", "kb": 44.1, "is_anchor": false, "variation": "Three-quarter left portrait in fine dark worsted military-academic frock coat with crisp piped collar edge, Prussian peaked cap, and subtle architectural bookshelves sketched in airy 2H pencil."}, {"id": 39, "title": "R. Analyst", "slug": "analyst", "desk": "Analysis Desk", "index": 10, "src": "avatars/analyst/analyst-10.avif", "kb": 43.1, "is_anchor": false, "variation": "Resolute three-quarter right framing with slightly tighter portrait crop emphasizing the furrowed brow plate, prominent mustache plate, peaked cap, and high standing collar against bright untouched paper."}, {"id": 40, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 1, "src": "avatars/correspondent/correspondent-01.avif", "kb": 42.0, "is_anchor": true, "variation": "Left-facing three-quarter female reporter stance in classic dark press fedora and tailored women's double-breasted gabardine trench coat over ivory silk blouse and neatly knotted dark silk neck scarf inside a sunlit conference auditorium."}, {"id": 41, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 2, "src": "avatars/correspondent/correspondent-02.avif", "kb": 41.5, "is_anchor": false, "variation": "Right-facing three-quarter female correspondent stance with trench coat storm collar gently turned up, draped silk cravat collar over ivory blouse, and tilted press fedora inside a bright grand convention hall atrium."}, {"id": 42, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 3, "src": "avatars/correspondent/correspondent-03.avif", "kb": 44.3, "is_anchor": false, "variation": "Poised chest-up female field-reporter turn in subtle herringbone women's trench coat worn open over a dark cardigan and silk neck scarf beneath the snapped-brim press fedora in a sunlit conference foyer."}, {"id": 43, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 4, "src": "avatars/correspondent/correspondent-04.avif", "kb": 43.2, "is_anchor": false, "variation": "Three-quarter left angle looking calmly toward the viewer with crisp 4B crosshatching on the trench storm lapels, neatly knotted silk scarf, and curved auditorium gallery seating fading softly in 2H pencil."}, {"id": 44, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 5, "src": "avatars/correspondent/correspondent-05.avif", "kb": 42.8, "is_anchor": false, "variation": "Three-quarter right female correspondent portrait wearing the classic dark felt press fedora, tailored women's double-breasted trench coat with neat shoulder epaulets, and crisp ivory jewel-neck silk blouse inside a bright sunlit convention colonnade."}, {"id": 45, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 6, "src": "avatars/correspondent/correspondent-06.avif", "kb": 43.2, "is_anchor": false, "variation": "Alert near-front female beat-reporter framing in the snapped-brim press fedora, women's gabardine trench coat over a pleated dark silk neck scarf and ivory blouse, with faint mezzanine balconies sketched in airy 2H pencil."}, {"id": 46, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 7, "src": "avatars/correspondent/correspondent-07.avif", "kb": 40.9, "is_anchor": false, "variation": "Three-quarter left angle in a softly belted women's double-breasted twill trench coat over an open-collar ivory silk blouse and neatly tied small silk neckerchief beneath the dark press fedora in a sunlit convention hallway."}, {"id": 47, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 8, "src": "avatars/correspondent/correspondent-08.avif", "kb": 40.7, "is_anchor": false, "variation": "Three-quarter right poised turn with bright morning skylight rim-lighting the fedora crown and refined feminine porcelain jawline, tailored women's trench lapels, and silk scarf inside an airy lecture hall."}, {"id": 48, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 9, "src": "avatars/correspondent/correspondent-09.avif", "kb": 40.7, "is_anchor": false, "variation": "Three-quarter left close chest-up female reporter portrait highlighting the dark felt press fedora band, sculpted feminine cheekbones, fine woven silk cravat, and storm-flap trench coat against tall glass atrium arches."}, {"id": 49, "title": "R. Correspondent", "slug": "correspondent", "desk": "Events Desk", "index": 10, "src": "avatars/correspondent/correspondent-10.avif", "kb": 42.9, "is_anchor": false, "variation": "Three-quarter right confident beat-reporter stance wearing a fine dark-grey women's double-breasted trench coat, light silk neck scarf, and classic snapped-brim press fedora beside distant conference seating rows in soft 2H line."}, {"id": 50, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 1, "src": "avatars/curator/curator-01.avif", "kb": 36.8, "is_anchor": true, "variation": "Three-quarter left wire-room stance wearing a tailored dark wool buttoned waistcoat, crisp shirt, dark silk bow tie, pocket stylus, and open suit jacket beside sunlit newsroom windows and wall clock."}, {"id": 51, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 2, "src": "avatars/curator/curator-02.avif", "kb": 37.5, "is_anchor": false, "variation": "Three-quarter right dispatch stance wearing a fine herringbone waistcoat (no jacket) over crisp collared shirt, pin-dot silk bow tie, and pocket stylus against slim archival filing racks."}, {"id": 52, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 3, "src": "avatars/curator/curator-03.avif", "kb": 40.3, "is_anchor": false, "variation": "Poised near-front wire-editor framing with crisp directional shading on the central crown rib, twin temple acoustic discs, fine twill waistcoat, and solid silk bow tie."}, {"id": 53, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 4, "src": "avatars/curator/curator-04.avif", "kb": 38.7, "is_anchor": false, "variation": "Slight three-quarter left turn in open dark wool blazer over buttoned waistcoat and silk bow tie with sunlit telegraph-alcove windows fading softly in 2H pencil."}, {"id": 54, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 5, "src": "avatars/curator/curator-05.avif", "kb": 37.3, "is_anchor": false, "variation": "Three-quarter right newsroom portrait wearing a dark worsted waistcoat with neat pocket chain, crisp white shirt, striped silk bow tie, and open wool jacket beside a distant vintage wire desk."}, {"id": 55, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 6, "src": "avatars/curator/curator-06.avif", "kb": 37.7, "is_anchor": false, "variation": "Alert three-quarter left dispatch angle in crisp white shirtsleeves with neat sleeve garters, buttoned dark wool waistcoat, solid dark silk bow tie, and pocket stylus inside a bright newsroom alcove."}, {"id": 56, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 7, "src": "avatars/curator/curator-07.avif", "kb": 37.8, "is_anchor": false, "variation": "Three-quarter right chest-up framing wearing a fine tweed jacket over buttoned waistcoat and small dark bow tie, with sunlit casement windows and faint ticker cabinets sketched behind."}, {"id": 57, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 8, "src": "avatars/curator/curator-08.avif", "kb": 39.8, "is_anchor": false, "variation": "Calm near-front editor stance with soft left-side window light modeling the smooth matte crown rib and twin ear pods, tailored dark three-piece wool vest and jacket, and neat silk bow tie."}, {"id": 58, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 9, "src": "avatars/curator/curator-09.avif", "kb": 38.4, "is_anchor": false, "variation": "Three-quarter left profile turn in a dark double-breasted waistcoat under an open wool coat, crisp white wing-tip collar and dark bow tie, beside tall gridded newsroom windows."}, {"id": 59, "title": "R. Curator", "slug": "curator", "desk": "Wire Desk", "index": 10, "src": "avatars/curator/curator-10.avif", "kb": 38.1, "is_anchor": false, "variation": "Three-quarter right morning-edition portrait with bright untouched paper glow around the shoulders, herringbone wool waistcoat, pocket stylus, and silk bow tie against airy 2H archival shelving."}, {"id": 60, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 1, "src": "avatars/clerk/clerk-01.avif", "kb": 39.5, "is_anchor": true, "variation": "Three-quarter left mailroom stance wearing the signature archival clerk eyeshade visor, crisp white collared shirt, dark buttoned wool vest with clipped pencil, and holding a neatly twine-tied bundle of blank archival sheets."}, {"id": 61, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 2, "src": "avatars/clerk/clerk-02.avif", "kb": 43.6, "is_anchor": false, "variation": "Three-quarter right sorting-counter stance wearing the signature clerk eyeshade visor and a neat dark wool cardigan over an open-collar white shirt beside sunlit pigeonhole mail cubbies."}, {"id": 62, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 3, "src": "avatars/clerk/clerk-03.avif", "kb": 42.0, "is_anchor": false, "variation": "Brisk upright chest-up mailroom framing in signature eyeshade visor, subtle tweed vest, tidy small bow tie, and clipped pocket pencil with wooden sorting tables sketched in airy 2H pencil."}, {"id": 63, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 4, "src": "avatars/clerk/clerk-04.avif", "kb": 38.0, "is_anchor": false, "variation": "Three-quarter left angle in signature eyeshade visor, crisp shirt with dark sleeve garters visible, buttoned dark clerk vest, and tall sunlit archival corridor windows behind."}, {"id": 64, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 5, "src": "avatars/clerk/clerk-05.avif", "kb": 41.0, "is_anchor": false, "variation": "Three-quarter right earnest clerk portrait wearing the archival eyeshade visor, crisp open-collar white shirt with rolled cuffs, dark wool waistcoat with clipped pencil, and a neat stack of blank envelopes resting on the counter."}, {"id": 65, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 6, "src": "avatars/clerk/clerk-06.avif", "kb": 39.6, "is_anchor": false, "variation": "Alert near-front mailroom framing in the translucent-brim clerk eyeshade visor, crisp shirt with dark knit tie, buttoned herringbone clerk vest, and sunlit pigeonhole shelves fading softly behind."}, {"id": 66, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 7, "src": "avatars/clerk/clerk-07.avif", "kb": 41.0, "is_anchor": false, "variation": "Three-quarter left sorting-room stance wearing the signature eyeshade visor, buttoned dark wool cardigan over crisp collared shirt and neat small bow tie, holding a plain twine-tied blank document bundle."}, {"id": 67, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 8, "src": "avatars/clerk/clerk-08.avif", "kb": 40.7, "is_anchor": false, "variation": "Three-quarter right registry portrait wearing the archival eyeshade visor, crisp white shirt with dark sleeve garters, tailored dark clerk vest with pocket pencil, and tall sunlit wooden mail racks in 2H pencil."}, {"id": 68, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 9, "src": "avatars/clerk/clerk-09.avif", "kb": 41.6, "is_anchor": false, "variation": "Gentle three-quarter left framing with bright morning window light across the eyeshade visor band, open-collar white shirt under a dark knitted vest, and neat cubbyhole racks fading into off-white paper."}, {"id": 69, "title": "R. Clerk", "slug": "clerk", "desk": "Mailroom Desk", "index": 10, "src": "avatars/clerk/clerk-10.avif", "kb": 39.7, "is_anchor": false, "variation": "Three-quarter right close chest-up mailroom clerk portrait wearing the signature eyeshade visor, dark buttoned vest, crisp collar with small bow tie, and clipped pencil beside arched sunlit mailroom windows."}];
+    const ITEMS = [{"id": 0, "title": "R. Delegate", "desk": "Editorial Desk", "index": 1, "src": "avatars/delegate/delegate-01.avif", "kb": 48.0}, {"id": 1, "title": "R. Delegate", "desk": "Editorial Desk", "index": 2, "src": "avatars/delegate/delegate-02.avif", "kb": 51.3}, {"id": 2, "title": "R. Delegate", "desk": "Editorial Desk", "index": 3, "src": "avatars/delegate/delegate-03.avif", "kb": 54.7}, {"id": 3, "title": "R. Delegate", "desk": "Editorial Desk", "index": 4, "src": "avatars/delegate/delegate-04.avif", "kb": 47.9}, {"id": 4, "title": "R. Delegate", "desk": "Editorial Desk", "index": 5, "src": "avatars/delegate/delegate-05.avif", "kb": 53.9}, {"id": 5, "title": "R. Delegate", "desk": "Editorial Desk", "index": 6, "src": "avatars/delegate/delegate-06.avif", "kb": 52.4}, {"id": 6, "title": "R. Delegate", "desk": "Editorial Desk", "index": 7, "src": "avatars/delegate/delegate-07.avif", "kb": 53.5}, {"id": 7, "title": "R. Delegate", "desk": "Editorial Desk", "index": 8, "src": "avatars/delegate/delegate-08.avif", "kb": 50.3}, {"id": 8, "title": "R. Delegate", "desk": "Editorial Desk", "index": 9, "src": "avatars/delegate/delegate-09.avif", "kb": 50.7}, {"id": 9, "title": "R. Delegate", "desk": "Editorial Desk", "index": 10, "src": "avatars/delegate/delegate-10.avif", "kb": 52.4}];
     const dlg = document.getElementById('lightbox');
     const lbImg = document.getElementById('lb-img');
     const lbTitle = document.getElementById('lb-title');
     const lbSub = document.getElementById('lb-sub');
-    const lbCue = document.getElementById('lb-cue');
     let currentIdx = 0;
 
     function showItem(idx) {
@@ -1097,9 +471,8 @@
       const item = ITEMS[currentIdx];
       lbImg.src = item.src;
       lbImg.alt = item.title + ' #' + String(item.index).padStart(2, '0');
-      lbTitle.textContent = item.title + ' #' + String(item.index).padStart(2, '0') + (item.is_anchor ? ' (Anchor)' : '');
-      lbSub.textContent = item.desk + ' · 512×512 AVIF · ' + item.kb + ' KB';
-      lbCue.textContent = item.variation;
+      lbTitle.textContent = item.title + ' #' + String(item.index).padStart(2, '0');
+      lbSub.textContent = item.desk + ' · Independent prompt-only run · 512×512 AVIF · ' + item.kb + ' KB';
       if (!dlg.open) dlg.showModal();
     }
 
